@@ -1,0 +1,118 @@
+# BoreholeBrain .gitignore
+# started this file like 8 months ago and it's grown into a monster
+# -- Piotr
+
+# === SECRETS (never again. NEVER. AGAIN.) ===
+.env
+.env.*
+!.env.example
+config/secrets.yml
+config/local.yml
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+creds.json
+credentials.json
+# Dmitri committed the staging stripe key in April, we don't talk about it
+api_keys.py
+api_keys.js
+local_config.py
+
+# === python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+venv/
+.venv/
+env/
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+*.mo
+
+# === node (the dashboard frontend, yes we have one now, don't ask) ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp
+.pnp.js
+.next/
+out/
+.cache/
+
+# === THE CURSED USGS DUMPS ===
+# these can be 4GB+. committed once. took 40min to push. never again
+# srsly the FTP mirror has like 3 decades of backlog
+data/usgs_mirror/
+data/raw_ftp/
+*.usgs.csv
+usgs_dump_*.csv
+usgs_dump_*.zip
+aquifer_yield_raw_*.csv
+# TODO: ask Fatima if we can just gitignore data/ entirely and use the S3 sync
+data/scratch/
+data/tmp/
+# временные файлы геоданных тоже
+*.shp.tmp
+scratch_yields_*.geojson
+
+# === geo/gis stuff ===
+*.geotiff
+*.tif
+*.tiff
+# except the small test fixtures — 不要删掉这些
+!tests/fixtures/*.tif
+*.mbtiles
+
+# === db ===
+*.sqlite
+*.sqlite3
+*.db
+# the pg dumps from before we moved to RDS, yes they're still on my desktop
+pg_dump_*.sql
+borehole_prod_*.dump
+
+# === IDE junk ===
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# jetbrains specifically, who still uses this i'm looking at u Kenji
+*.iml
+.idea/
+
+# === logs ===
+logs/
+*.log
+yield_calc_debug_*.log
+# the yield estimator logs are verbose as hell (see #441)
+estimator_run_*.log
+
+# === misc build / deploy artifacts ===
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+# not the example file though
+!terraform.tfvars.example
+docker-compose.override.yml
+.serverless/
+
+# leftover from the old flask prototype, CR-2291
+flask_session/
+instance/
